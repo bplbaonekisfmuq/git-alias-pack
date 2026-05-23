@@ -1,0 +1,38 @@
+# Git alias pack, included from ~/.gitconfig:
+#
+#   [include]
+#       path = ~/.gitconfig.aliases
+#
+# Aliases are grouped by task. Anything that rewrites published history is
+# deliberately absent: that workflow belongs to bin/git-guard.sh.
+
+[alias]
+	# status and history
+	st = status --short --branch
+	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(dim white)%an%C(reset) %C(green)(%ar)%C(reset)%C(auto)%d%C(reset) %s'
+	last = log -1 --stat
+	who = shortlog --summary --numbered
+	branches = branch --sort=-committerdate --format='%(committerdate:short) %(refname:short)'
+	tags = tag --sort=-creatordate
+
+	# staging
+	unstage = restore --staged
+	amend = commit --amend --no-edit
+	wip = commit --all --message 'wip: checkpoint'
+	cleanup = clean --interactive -d
+
+	# sync
+	ff = pull --ff-only
+	rb = rebase --autostash
+	sync = !git fetch --prune --all && git status --short --branch
+
+	# shortcuts
+	co = checkout
+	sw = switch
+	br = branch
+	cm = commit --message
+	df = diff --stat
+	root = rev-parse --show-toplevel
+
+[color]
+	ui = auto

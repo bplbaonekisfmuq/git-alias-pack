@@ -1,0 +1,33 @@
+# Entry point for the git alias pack.
+#
+# install.sh copies gitconfig.aliases to ~/.gitconfig.aliases and appends the
+# include block below. Keeping the aliases in a separate file lets this base
+# config stay identical on every machine.
+
+[include]
+	path = ~/.gitconfig.aliases
+
+[core]
+	editor = vi
+	autocrlf = input
+	pager = less -FRX
+
+[pull]
+	rebase = true
+
+[push]
+	default = simple
+	followTags = true
+
+[fetch]
+	prune = true
+
+[init]
+	defaultBranch = main
+
+[rebase]
+	autosquash = true
+	autoStash = true
+
+[alias]
+	aliases = !git config --get-regexp '^alias\.' | sort
